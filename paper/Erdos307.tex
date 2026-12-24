@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[textwidth=144mm,textheight=227mm,centering]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\input{author}
+\hypersetup{pdftitle={Counting coprime collisions of the arithmetic derivative on squares},
+ pdfauthor={Tomas Kennedy-Martin and ChatGPT (OpenAI)},
+ pdfsubject={An upper bound for solutions to Erdos problem 307}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ee}{\mathcal E}
+\allowdisplaybreaks[1]
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\title[Counting coprime collisions on squares]{Counting coprime collisions of the arithmetic derivative on squares}
+\author[T. Kennedy-Martin]{\human}
+\author[ChatGPT]{ChatGPT (OpenAI)}
+\date{24 December 2026}
+\keywords{Arithmetic derivative, reciprocal sums of primes, smooth numbers, Erd\H os problem 307}
+\thanks{Preprint. Tomas Kennedy-Martin directed the investigation. ChatGPT, an OpenAI model, contributed mathematical arguments, code and manuscript text. The proofs await independent review.}
+\begin{abstract}
+We estimate the number of coprime pairs $x,y\le H$ satisfying $D(x^2)=D(y^2)$, where $D$ denotes the arithmetic derivative. As an application to Erd\H os problem 307, we bound the number of solutions of combined product at most $X$ by
+$\sqrt X\exp\{-(1/\sqrt3-o(1))\sqrt{\log X\log\log X}\}$.
+The proof uses a congruence modulo a divisor squared. In the absence of a divisor of suitable size, a rational approximation determines a missing factor up to bounded multiplicity depending on the repeated prime powers. We also obtain power savings when one set has fixed cardinality.
+\end{abstract}
+\maketitle
+\lefthyphenmin=3\righthyphenmin=3
+\section{Introduction}
+\href{https://www.erdosproblems.com/307}{Erd\H os problem 307} asks whether there exist two finite sets of primes $\mathcal P,\mathcal Q$ satisfying
+\[
+ \left(\sum_{p\in\mathcal P}\frac1p\right)
+ \left(\sum_{q\in\mathcal Q}\frac1q\right)=1.
+\]
+Write $x$ and $y$ for the products of their respective elements. We study the number of such pairs by the height $xy$ through a related counting problem for the arithmetic derivative.
+
+Define $D(1)=0$, $D(p)=1$ for primes, and $D(mn)=mD(n)+nD(m)$. Write
+\[
+ S(n)=\frac{D(n)}n=\sum_{p^e\parallel n}\frac ep,\qquad
+ W(t)=\sqrt{\log t\,\log\log t}.
+\]
+All unmarked logarithms are natural. Let $C(H)$ count unordered pairs of distinct coprime positive integers at most $H$ with $D(x^2)=D(y^2)$. Let $B(X)$ count unordered pairs of finite prime sets whose reciprocal sums multiply to one and whose two prime products multiply to at most $X$.
+\begin{theorem}
+As the respective bounds tend to infinity,
+\begin{align*}
+ C(H)&\le H\exp\!\left[-\big(\sqrt{2/3}-o(1)\big)W(H)\right],\\
+ B(X)&\le \sqrt X\exp\!\left[-\big(1/\sqrt3-o(1)\big)W(X)\right].
+\end{align*}
+\end{theorem}
+In particular the sum of $(xy)^{-1/2}$ over the prime-set solutions converges, by summing on dyadic intervals. These estimates allow infinitely many solutions. Neither existence nor finiteness is established.
+\section{From a collision to a residue class}
+The \href{https://www.erdosproblems.com/307}{prime-set problem} appears in the literature on two-cycles of the arithmetic derivative \cite{ua,kovic,bon}. Bonfioli~\cite{bon} studies small supports and the density of squarefree $N$ for which $D(N)+2N$ is a square. This condition follows here from $N=xy$ and $D(N)=x^2+y^2$ for the prime-set pairs. We retain both crossed derivative equations to count the pairs themselves. The divisor-cover argument in Section 3 adapts the method of Grau and S\'anchez Gal\'an \cite[Lemma~1]{grau} for Giuga numbers. The opposite side of a collision supplies the rational approximation in our application.
+For squarefree $x$, write $D(x)$ as the sum of $x/q$ over the primes $q$ dividing $x$. For any prime $p\mid x$, all terms except $x/p$ vanish modulo $p$. Thus $S(x)$ is reduced with denominator $x$. If $S(x)S(y)=1$ for squarefree $x,y$, uniqueness of reduced fractions gives $D(x)=y$ and $D(y)=x$. In particular $x,y$ are coprime and distinct, and they contribute to $C(\max(x,y))$.
+ 
+For the general collision set $K=\ceil{\log_2 H}$, with $H\ge 4$. Neither input is $1$, since $D(n)>0$ for $n>1$. By the product rule and coprimality,
+\[
+ xD(x)=yD(y),\qquad D(x)=ry,\quad D(y)=rx,\quad S(x)S(y)=r^2
+\]
+for a positive integer $r$. Counting prime factors with multiplicity gives $S(x),S(y)\le K$, whence $r\le K$ and both sums are at least $1/K$.
+
+For $p^e\parallel x$ with $e\ge2$, the product rule gives $p^{e-1}\mid D(x)$, hence $p^{e-1}\mid r$. The same holds on the other side. Since the prime supports are disjoint and $e\le2(e-1)$, the product of all full repeated prime powers across both sides is at most $r^2\le K^2$.
+\begin{lemma}
+Orient the pair so the largest prime $P\mid xy$ occurs in $x=uP$. For fixed $u,r$ and a squarefree divisor $d$ of $y$, at most one residue class of $P$ modulo $d^2$ is possible.
+ 
+\end{lemma}
+\begin{proof}
+Write $y=dv$. The equations $u+PD(u)=rdv$ and $vD(d)+dD(v)=ruP$ imply
+\[
+ \big(r^2ud-D(u)D(d)\big)P=uD(d)+rd^2D(v). \tag{1}
+\]
+The right side is a unit modulo $d$ because $(u,d)=(D(d),d)=1$. Therefore the coefficient of $P$ is invertible modulo $d^2$ whenever a solution exists. For $d=1$ this gives the trivial class.\end{proof}
+
+There is no need to assume independence of residue classes. Once $u,r,P$ are given, $y=(u+PD(u))/r$ is fixed.
+
+The class in (1) has modulus $d^2$. In a range of length $M$, summing $M/d^2+1$ over $L\le d\le M/L$ costs only $O(M/L)$. Small divisors leave too many candidates, while large divisors make the sum of the constant terms too costly. The next section deals with the possibility that every divisor misses the useful interval.
+\section{Recovering a factor when divisors are missing}
+\begin{lemma}
+Let $F=c/b>S(x)$ with positive integers $b,c$. If $1<T\le x$ and $2bT(F-S(x))\le1$, then $x$ has a divisor $R$ with
+\[
+ T\le R\le 2KbT.
+\]
+\end{lemma}
+\begin{proof}
+List the prime factors of $x$ in increasing order with repetitions. At any initial product $h<T$, including $1$, let $q$ be the next prime. Then
+\[
+ \frac1{bh}\le F-S(h)\le \frac1{2bT}+\frac Kq,
+\]
+so $q\le2Kbh$. Set $M=2Kb$. For $h=1$ the intervals $[j,Mj]$ over divisors $j\mid h$ cover $[1,Mh]$. On adjoining $q$ the scaled intervals cover $[q,Mhq]$, overlapping the first cover. Induction through the first product reaching $T$ now covers $MT$. A divisor whose interval contains $MT$ has the required size.\end{proof}
+
+\begin{lemma}
+Suppose $L\ge2$ is integral and $P>128K^{14}L^3$. If $y$ has no squarefree divisor in $[L,P/L]$, there are $n\mid y$ and $R\mid x$ such that, writing $d$ for the product of primes of exponent one in $n$,
+\[
+ d<L,\quad n\le K^2d,\quad L/d\le R\le2K^4L,\quad x=wRP.
+\]
+For given $H,L,r,n,w$ there are at most $K^2$ possibilities for $R$, and at most one when $x$ is squarefree.
+
+\end{lemma}
+\begin{proof}
+Take $d$ to be the product of the exponent-one primes of $y$ below $L$. If $d\ge L$, the first partial product reaching $L$ is below $L^2\le P/L$, a contradiction. Every other exponent-one prime exceeds $P/L$. Multiply $d$ by all full repeated powers in $y$ to obtain $n\le K^2d$.
+
+Since $u>1$ (otherwise $ry=1$), we have $ry=u+PD(u)\ge P$, so $y>n$. Consequently
+\[
+ 0<S(y)-S(n)\le KL/P,\qquad S(n)\ge 1/(2K).
+\]
+Take $F=r^2n/D(n)$, $b=D(n)\le K^3d$ and $T=L/d$. Then
+\[
+ 0<F-S(x)=S(x)\frac{S(y)-S(n)}{S(n)}\le2K^3L/P.
+\]
+Here $T\le x$ and $4K^3LbT\le P$. Lemma 3 produces $R\le2K^4L<P$, so $RP\mid x$.
+Additivity of $S$ gives
+\[
+ 0<F-S(w)-S(R)\le(2K^3L+1)/P < 1/(4K^8L^2).
+\]
+This is an interval for $S(R)$ with a fixed upper endpoint even as $P$ varies. Two distinct rational numbers with denominators at most $2K^4L$ differ by at least $1/(4K^8L^2)$. Hence $S(R)$ is unique. Its reduced denominator is $R/\gcd(R,D(R))$. Each prime occurring once in $R$ is coprime to $D(R)$, so the gcd divides the product of the full repeated powers in $x$. This gives at most $K^2$ possible multipliers, as claimed.\end{proof}
+
+\section{Counting by the largest prime factor}
+\begin{proposition}
+For $Z/2<P\le Z$ put $L=\floor{Z^{1/3}/(10K^5)}$. If $L\ge2$, the number of pairs in this interval is, uniformly for $0\le\delta\le1/4$,
+\[
+ \ll K^{10} H^{1-\delta} Z^{2\delta}\ee(Z,\delta)/L,\qquad
+ \ee(Z,\delta)=\prod_{p\le Z}(1-p^{-1+\delta})^{-1}. \tag{2}
+\]
+At $\delta=0$ one may omit $\ee$. The product ranges over primes.
+ 
+\end{proposition}
+\begin{proof}
+We may assume $Z\le2H$. The choice of $L$ guarantees the size hypothesis in Lemma 4. Call a number smooth here if its primes are at most $Z$. The sum of $m^{-1+\delta}$ over all such numbers is $\ee(Z,\delta)$.
+
+\smallskip\noindent\emph{Case 1. A divisor exists.} Fix $u,r$ and let $M=\min(Z,H/u)$. By (1) the number of possibilities for $(d,P)$ with $L\le d\le P/L$ is at most
+\[
+ \sum_{L\le d\le M/L}(M/d^2+1)\le M/(L-1)+M/L\le3M/L.
+\]
+Sum over $r\le K$ and smooth $u\le H$, using $M\le Z^\delta(H/u)^{1-\delta}$. At $\delta=0$ use $\sum_{u\le H}1/u\le1+\log H$ directly.
+
+\smallskip\noindent\emph{Case 2. No such divisor exists.} Group the values of $d$ from Lemma 4 into intervals $[N,2N)$ with $N$ a power of two. There are at most $2K^2N$ choices for $n$, each determining $d$. Since $R\ge L/d$, we have $w\le4HN/(ZL)$. The number of smooth $w$ is at most $(4HN/(ZL))^{1-\delta}\ee(Z,\delta)$ by summing the weights $(4HN/(ZLw))^{1-\delta}$. At $\delta=0$ use the size bound alone.
+Each $r,n,w$ gives at most $K^2$ choices for $R$. For $u=wR$, (1) with this $d$ leaves at most $Z/N^2+1\le2Z/N^2$ primes. Thus the count per bin is
+\[
+ \ll K^5 H^{1-\delta}\ee(Z,\delta)\,(ZL/N)^\delta/L.
+\]
+Since $L\le Z$ and there are $O(K)$ bins this proves (2), including the stated variant at zero.\end{proof}
+
+\section{The exponential saving}
+\begin{proof}[Proof of Theorem 1]
+Write $h=\log H$, $\ell=\log h$, $W=W(H)$ and $b=\ell/2-3\log\ell$. Take $H$ sufficiently large. For $W/2\le t=\log Z\le\log(2H)$ put $\delta=b/t$, so $0<\delta\le1/4$. Uniformly in this range,
+\[
+ \log\ee(Z,\delta)\le e^b\sum_{p\le Z}1/p+O(1)=o(W).
+\]
+Indeed terms of order at least two in the logarithm contribute $O(\sum_{m\ge2}m^{-3/2})$. For $s=1+1/t$, comparison with the Euler product gives
+\[
+ \sum_{p\le Z}1/p\le e\sum_{p\le Z}p^{-s}\le e\log\zeta(s)\le e\log(1+t).
+\]
+Thus the first-order term is $O(\sqrt h/\ell^2)$.
+
+When $P\le e^{W/2}$ take $t=W/2$. There are at most $K H^{1-\delta}\ee(e^t,\delta)$ pairs by counting smooth $x$ and $r$. Relative to $H$ the logarithm of this bound is at most $-2bh/W+o(W)=-(1-o(1))W$.
+
+For larger $P$ use successive doubling intervals starting at $e^{W/2}$. In (2) we have $\log L=t/3+O(\ell)$ and $2\delta t=2b$. Relative to $H$ the logarithm of the bound is at most
+\[
+ -t/3-bh/t+o(W)\le -2\sqrt{bh/3}+o(W)
+ =-\big(\sqrt{2/3}-o(1)\big)W.
+\]
+The $O(\log H)$ intervals cost $\exp(o(W))$ in total. This proves the estimate for $C(H)$.
+
+For the prime-set problem with $xy\le X$, the two ratios $x/y,y/x$ are bounded by $\log_2 X$ by Section 2. Take $H=\sqrt{X\log_2 X}$. Then $W(H)=(1/\sqrt2+o(1))W(X)$ and the extra logarithmic factor is $\exp(o(W(X)))$. This proves the second bound.\end{proof}
+ 
+The exponent $1/3$ in $L$ balances the approximation error of order $L/P$ against a spacing of order $L^{-2}$, up to powers of $K$. The optimization balances the resulting cost $t/3$ with the smoothness cost $bh/t$. Improving either input could strengthen the estimate.
+\section{A fixed number of primes on one side}
+\begin{theorem}
+Let $N_k(H)$ count ordered prime-set solutions with $x,y\le H$ and exactly $k\ge2$ primes in $x$. For fixed $k$,
+\[
+ N_k(H)\le H^{1-1/E_k+o(1)},\qquad E_k=\min\{2^{k-1},3(k-1)\}.
+\]
+In particular the exponents for $k=2,3,4,5$ are $1/2,3/4,7/8,11/12$ respectively.
+
+\end{theorem}
+\begin{proof}
+Write $x=p_1\cdots p_k$ with increasing primes, $a=p_1\le kK$ by $S(x)\ge1/K$, and $P=p_k$. Here $P$ is the largest prime of $x$ alone. Put $h_j=p_1\cdots p_j$, $b_j=D(h_j)$. For $1\le j<k$,
+\[
+ 0<\frac{h_j}{b_j}-S(y)
+ =\frac{S(x)-S(h_j)}{S(x)S(h_j)}\le\frac{(k-j)a^2}{p_{j+1}}.
+\]
+If $y$ has no divisor in $[L,P/L]$ then for each $j$,
+\[
+ P<2Kb_jL^2\qquad\text{or}\qquad p_{j+1}<2(k-j)a^2 b_jL.
+\]
+Otherwise Lemma 3 applied to $y\ge P$ with $T=L$ gives such a divisor.
+
+Stop at the first index satisfying the first inequality, or at $j=k-1$ if none does. Before stopping, $h_{i+1}\le2k^3K^3 Lh_i^2$ since $b_i\le Kh_i$. Iteration from $h_1\le kK$ gives $h_j\ll_k K^{O_k(1)} L^{2^{j-1}-1}$. At stopping, $P\le2k^3K^3h_j L^2$ by either the first inequality or the second with $p_{j+1}=P$. For $m=k-j$, use $x\le h_jP^m$. The exponent of $L$ is at most
+\[
+ (m+1)2^{j-1}+m-1\le 2^{k-1},
+\]
+since $2m\le2^m$. Thus $x\le C_k K^{c_k}L^{2^{k-1}}$ for suitable constants.
+
+Consider a dyadic interval $U/2<x\le U$. Take $L=\floor{(U/(4C_k K^{c_k}))^{1/2^{k-1}}}$. If $L\ge2$ a divisor is forced. The divisor count of Section 4 with $M=U/u$ gives $O(U(1+\log U)/L)$, proving the first exponent after summation.
+
+Alternatively the largest prime of either side is at least $(U/(2kK))^{1/(k-1)}$. Both products are at most $KU$. Apply (2) at $\delta=0$ with height $KU$ and sum the largest-prime intervals. This gives $U^{1-1/(3(k-1))}$ times a power of $K$. In both arguments $L<2$ only occurs for $U$ bounded by a power of $K$ up to a constant, where counting $x$ suffices. Summing proves the claim.\end{proof}
+\section{When two reconstructions agree}
+Consider pairwise coprime squarefree $a,b,u,v>1$ and set $x=au$, $y=bv$. Write $A=D(a)$, $B=D(b)$, $i=D(u)$, $j=D(v)$ and $\Delta=ab-AB$. Assume $\Delta>0$, necessary for a solution by deleting $u,v$. Bonfioli~\cite{bon} considers the failure of a single fixed modulus to exclude all solutions. Here the moduli depend on the given factors. The local tests on $a,b$ are
+\[
+ S(x)\equiv b/B\pmod{b^2},\qquad S(y)\equiv a/A\pmod{a^2}.
+\]
+Denominators are units in the indicated rings. For instance, a solution has $x=Bv+bj$ and $S(x)=bv/x$, giving the first congruence. Clearing denominators shows that passing the tests is equivalent to integrality of
+\[
+ J=\frac{\Delta u-aBi}{b^2},\qquad I=\frac{\Delta v-bAj}{a^2}.
+\]
+\begin{proposition}
+If both tests pass, there is an integer $k$ such that
+\[
+ xy-D(x)D(y)=k a^2b^2,\qquad IJ-ij=k\Delta.
+\]
+Thus the pair solves the original equation exactly when $|IJ-ij|<\Delta$.
+
+\end{proposition}
+\begin{proof}
+The first test says $BD(x)\equiv bx\pmod{b^2}$. Multiply by $v$ and use $D(y)=Bv+bj$. The extra term $bjD(x)$ vanishes modulo $b^2$ because $b\mid D(x)$. The other test yields the analogous divisibility by $a^2$. Multiplying the two prediction numerators and subtracting $a^2b^2ij$ gives $\Delta(xy-D(x)D(y))$, as required.\end{proof}
+
+When $(\Delta,ab)=1$ and $\Delta>1$ the two multipliers taking $i$ to $J$ and $j$ to $I$ modulo $\Delta$ have product $AB/(ab)\equiv1$. The modular round trip therefore returns its input regardless of $k$.
+
+\smallskip\noindent\textit{Example.} Take $(a,b,u,v)=(3,22,19,5)$. With prime tails, $i=j=1$. The two tests specify $u\equiv19\pmod{484}$ and $v\equiv5\pmod9$. Each tail is the unique positive representative below its modulus. But
+\[
+ (x,y)=(57,110),\quad (D(x),D(y))=(22,87),\quad
+ (I,J)=(27,2).
+\]
+Thus $IJ-ij=53=\Delta$, so $k=1$. Uniqueness of both representatives does not imply that the untested primes satisfy the original equation.
+\section{False agreements near equality}
+\begin{proposition}
+For each $\varepsilon>0$ there are infinitely many pairs as in Section 7 with $u,v$ prime, both core tests passing and
+\[
+ 1-\varepsilon<S(x)S(y)<1.
+\]
+The local condition $S(\text{opposite side})\equiv p\pmod{p^2}$ fails at exactly the two primes $u,v$. Here the primes need not lie below the moduli of Section 7.
+
+\end{proposition}
+\begin{proof}
+Choose $0<\eta<1/4$ with $(1-\eta)^2>1-\varepsilon$. Multiply primes greater than $8/\eta$ until $S(a)$ first exceeds $1-\eta$. Then $S(a)<1-\eta/2$. Do the same for $b_0$ avoiding all prime divisors of $aA$. This is possible by divergence of the prime reciprocal sum after finite exclusions.
+
+Append one large prime $t$ to $b_0$ so that $B=tD(b_0)+b_0$ is coprime to $a$. For each prime dividing $a$ at most one nonzero class is forbidden, and these primes are odd. The Chinese remainder theorem and Dirichlet's theorem on primes in progressions give arbitrarily large $t$ avoiding all previous primes and the divisors of $A$. Take $t$ large enough that $S(b)<1$ for $b=b_0t$.
+
+We have $(\Delta,ab)=1$ and both classes
+\[
+ u\equiv aB/\Delta\pmod{b^2},\qquad
+ v\equiv bA/\Delta\pmod{a^2}
+\]
+are units. Choose a large prime $u$ in its class with $S(x)<1$. For $v$ impose also a nonzero class modulo $u$ with $S(b)+1/v\not\equiv0\pmod u$. At most one nonzero class is forbidden. Choose a prime $v>abu$ satisfying both conditions with $S(y)<1$. The test at $u$ fails by construction. The test at $v$ would imply $v^2\mid xy-D(x)D(y)$ by the argument of Proposition 7, impossible since this integer lies strictly between $0$ and $v^2$. Each core prime passes because $b/B\equiv p\pmod{p^2}$ for $p\mid b$ by the product rule, and similarly for $a$.\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ua} V. Ufnarovski and B. \AA hlander, \emph{How to differentiate a number}, Journal of Integer Sequences \textbf{6} (2003), Article 03.3.4, Conjecture 4.
+\bibitem{kovic} J. Kovi\v c, \emph{The arithmetic derivative and antiderivative}, Journal of Integer Sequences \textbf{15} (2012), Article 12.3.8, Section 3.2.
+\bibitem{bon} V. Bonfioli, \emph{On the equation $n''=n$ and a problem of Erd\H os and Barbeau on products of prime-reciprocal sums}, \href{https://doi.org/10.5281/zenodo.20684626}{Zenodo 10.5281/zenodo.20684626}, version 1.78.5 (2026).
+\bibitem{grau} J. M. Grau and R. S\'anchez Gal\'an, \emph{Size and counting bounds for Giuga's primality conjecture}, \href{https://arxiv.org/abs/2612.08266}{arXiv:2612.08266} (2026), Lemma 1.
+\end{thebibliography}
+\end{document}

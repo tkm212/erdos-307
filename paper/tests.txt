@@ -1,0 +1,16 @@
+check_circular.py
+3 22 19 5 I J delta k 27 2 53 1
+11 10 59 107 I J delta k 91 60 103 53
+Ordered core-test passes 1310 prime tails 848 nonunit cases 28
+check_prefix.py
+Approximation checks 143045
+Base pairs with positive determinant 286057
+Positive integer completions including units 11
+Exponent checks passed for k=2 through 100
+check_reconstruction.py
+Overlapping compatible classes 17417 unit failures 9582
+Distinct sums through 10000 9627 largest multiplicity 3
+Finite-threshold checks passed for 49900 parameter pairs
+check_sparse.py
+Local cases: 1119 with exactly one class: 990
+Upper gap checks: 38030
