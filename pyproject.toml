@@ -1,0 +1,9 @@
+[project]
+name = "math-proofs"
+version = "0.1.0"
+description = "Mathematical investigations and reproducible computational checks"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
