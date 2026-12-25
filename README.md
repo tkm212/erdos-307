@@ -1,18 +1,33 @@
-# Erdős problem 307
+# Math proofs
 
-**[Read the six-page preprint (PDF)](paper/Erdos307.pdf)** · [LaTeX source](paper/Erdos307.tex) · [Reproduction instructions](paper/Reproduce.md)
+A collection of mathematical investigations, proof attempts, preprints and reproducible computational checks.
 
-*Counting coprime collisions of the arithmetic derivative on squares*  
-Tomas Kennedy-Martin and ChatGPT (OpenAI) · 24 December 2026
+## Problems
 
-Can the reciprocal sums of two finite sets of primes multiply to one? This preprint proposes a bound on the number of possible solutions by product height. The existence question remains open. The proof awaits independent review.
+| Problem | Status |
+| --- | --- |
+| [Erdős problem 307](erdos-307/) | Proposed counting bound; awaiting independent review. Existence remains open. |
 
-For combined product at most $X$, Theorem 1 gives the proposed upper bound
+## Python environment
 
-$$
-B(X)\leq \sqrt{X}\exp\!\left[-\left(\frac{1}{\sqrt{3}}-o(1)\right)\sqrt{\log X\log\log X}\right].
-$$
+Install [uv](https://docs.astral.sh/uv/), then run `uv sync --locked` from the repository root. The current checks require only the Python standard library.
 
-The key step in Lemma 4 recovers a factor from a short interval for a rational number when a divisor of suitable size is missing. Theorem 6 treats a fixed number of primes on one side. Propositions 7 and 8 explain why two-way modular reconstruction can give false agreement.
+To reproduce the Erdős 307 checks:
 
-The Python checks in [paper](paper/) test finite examples of the supporting lemmas. The asymptotic bound is a mathematical argument and has not been formally verified. Feedback on Lemma 4 and Proposition 5 is especially welcome.
+```sh
+cd erdos-307/paper
+set -eu
+for f in check_circular.py check_prefix.py check_reconstruction.py check_sparse.py; do
+    echo "$f"
+    uv run --locked python "$f"
+done > tests-current.txt
+diff -u tests.txt tests-current.txt
+uv run --locked python verify_extra.py > extra-current.log
+diff -u extra.log extra-current.log
+```
+
+See the [original reproduction instructions](erdos-307/paper/Reproduce.md) for LaTeX and checksum details. LaTeX is a separate system dependency.
+
+## Adding a problem
+
+Create a top-level folder with a README describing the statement, status, references and reproduction steps. Keep manuscripts, code and results together. Clearly distinguish conjectures, proposed proofs, finite checks and independently verified results. Add Python dependencies at the root only when needed; commit the updated lockfile. Finite checks are not formal proofs.
